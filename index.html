@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmos Tasks</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<div id="root">
+  <canvas id="aurora"></canvas>
+ 
+  <div class="app">
+ 
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">✦</div>
+        <div class="brand-text">
+          <h1>Cosmos Tasks</h1>
+          <p>YOUR PERSONAL MISSION CONTROL</p>
+        </div>
+      </div>
+      <div class="day-badge" id="date-badge">—</div>
+    </div>
+ 
+    <!-- KPI Strip -->
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi-glow" style="background:var(--a2)"></div>
+        <div class="kpi-num" id="k-total" style="color:var(--a2)">0</div>
+        <div class="kpi-lbl">Total</div>
+        <div class="kpi-bar"><div class="kpi-fill" id="kf-total" style="background:var(--a2);width:100%"></div></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-glow" style="background:var(--a3)"></div>
+        <div class="kpi-num" id="k-active" style="color:var(--a3)">0</div>
+        <div class="kpi-lbl">Active</div>
+        <div class="kpi-bar"><div class="kpi-fill" id="kf-active" style="background:var(--a3);width:0%"></div></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-glow" style="background:var(--a5)"></div>
+        <div class="kpi-num" id="k-done" style="color:var(--a5)">0</div>
+        <div class="kpi-lbl">Done</div>
+        <div class="kpi-bar"><div class="kpi-fill" id="kf-done" style="background:var(--a5);width:0%"></div></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-glow" style="background:var(--a1)"></div>
+        <div class="kpi-num" id="k-over" style="color:var(--a1)">0</div>
+        <div class="kpi-lbl">Overdue</div>
+        <div class="kpi-bar"><div class="kpi-fill" id="kf-over" style="background:var(--a1);width:0%"></div></div>
+      </div>
+    </div>
+ 
+    <!-- Progress Bar -->
+    <div class="prog-section">
+      <div class="prog-header">
+        <span class="prog-label">Mission Completion</span>
+        <span class="prog-pct" id="prog-pct">0%</span>
+      </div>
+      <div class="prog-track">
+        <div class="prog-filled" id="prog-fill" style="width:0%"></div>
+      </div>
+      <div class="milestone-dots" id="mdots"></div>
+    </div>
+ 
+    <!-- Add Task Form -->
+    <div class="section-card">
+      <div class="input-header">
+        <i class="ti ti-rocket" style="color:var(--a2);font-size:18px"></i>
+        <span class="input-header-title">Launch a new task</span>
+      </div>
+      <div class="new-form">
+        <div class="form-row">
+          <input class="inp" id="task-inp" type="text" placeholder="What needs to be done?  ⌨  Enter to add" maxlength="120">
+          <button class="add-main" id="add-btn">
+            <i class="ti ti-plus" style="font-size:17px"></i>Add
+          </button>
+        </div>
+        <input class="inp" id="note-inp" type="text" placeholder="Add a note or description (optional)" maxlength="200" style="font-size:13px">
+        <div class="form-row">
+          <select class="sel" id="cat-sel">
+            <option value="personal">🟣 Personal</option>
+            <option value="work">🔴 Work</option>
+            <option value="health">🟢 Health</option>
+            <option value="learning">🟡 Learning</option>
+            <option value="shopping">🔵 Shopping</option>
+            <option value="other">🩵 Other</option>
+          </select>
+          <select class="sel" id="pri-sel">
+            <option value="normal">⚪ Normal</option>
+            <option value="high">🔥 High</option>
+            <option value="critical">💀 Critical</option>
+            <option value="low">🧊 Low</option>
+          </select>
+          <input class="inp-sm" type="date" id="due-inp">
+          <input class="inp-sm" style="flex:1;min-width:120px" id="subtask-inp" placeholder="+ Subtasks (comma separated)">
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Filter & Sort Panel -->
+    <div class="section-card" style="padding:14px 16px">
+      <div class="section-title">
+        <i class="ti ti-filter" style="color:var(--a3);font-size:15px"></i>
+        <span class="st-label">Filter &amp; Sort</span>
+      </div>
+      <div class="search-row">
+        <i class="ti ti-search"></i>
+        <input id="search-inp" placeholder="Search tasks…">
+      </div>
+      <div class="cat-row" id="cat-row"></div>
+      <div class="filter-bar">
+        <button class="fbtn act" data-f="all">All</button>
+        <button class="fbtn" data-f="active">Active</button>
+        <button class="fbtn" data-f="done">Done</button>
+        <button class="fbtn" data-f="starred">Starred</button>
+        <button class="fbtn" data-f="overdue">Overdue</button>
+        <select class="sort-sel" id="sort-sel">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="due">By due date</option>
+          <option value="pri">By priority</option>
+          <option value="alpha">A → Z</option>
+        </select>
+        <button class="clear-btn" id="clear-done">Clear done</button>
+      </div>
+    </div>
+ 
+    <!-- Task List -->
+    <div class="task-list" id="task-list"></div>
+ 
+  </div><!-- /.app -->
+</div><!-- /#root -->
+ 
+<!-- Toast Notification -->
+<div class="toast" id="toast">
+  <i class="ti ti-check" style="color:var(--a5);font-size:16px"></i>
+  <span id="toast-msg">Done!</span>
+</div>
+ 
+<script src="app.js"></script>
+</body>
+</html>
